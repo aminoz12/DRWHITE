@@ -548,7 +548,10 @@ export default function ProductDetails({
               {kind === 'strips' && (
                 <Accordion title="What is PAP" id="pap" activeId={activeAccordion} onToggle={setActiveAccordion}>
                   <div className="pb-6 text-base leading-relaxed text-gray-600">
-                    PAP is a peroxide-free whitening ingredient used in selected CLINIWHITE products. Check the product packaging for the exact formula and directions for use.
+                    PAP (phthalimidoperoxycaproic acid) is a whitening ingredient used instead of hydrogen or carbamide peroxide. In PAP+ strips it works on surface stains gradually over the 14-day course, while the violet colour corrector brightens the look of your teeth straight away. Check the packaging for the full formula and directions.{' '}
+                    <Link href="/guides/pap-vs-peroxide" className="font-semibold text-grape underline underline-offset-4 hover:text-violet">
+                      PAP vs peroxide, compared
+                    </Link>
                   </div>
                 </Accordion>
               )}

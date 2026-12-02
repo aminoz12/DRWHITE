@@ -4,7 +4,7 @@ import Header from "@/app/components/Header";
 import Footer from "@/app/components/Footer";
 import SectionHeading from "@/app/components/SectionHeading";
 import { POLICIES, getPolicy, POLICY_LAST_UPDATED } from "@/lib/legalContent";
-import { SITE_URL } from "@/lib/siteConfig";
+import { pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return POLICIES.map((p) => ({ slug: p.slug }));
@@ -18,17 +18,11 @@ export async function generateMetadata({ params }: PolicyPageProps): Promise<Met
   const { slug } = await params;
   const policy = getPolicy(slug);
   if (!policy) return { title: "Not Found" };
-  const canonical = `${SITE_URL}/policies/${policy.slug}`;
-  return {
+  return pageMetadata({
     title: policy.title,
     description: policy.description,
-    alternates: { canonical },
-    openGraph: {
-      title: `${policy.title} | CLINIWHITE`,
-      description: policy.description,
-      url: canonical,
-    },
-  };
+    path: `/policies/${policy.slug}`,
+  });
 }
 
 export default async function PolicyPage({ params }: PolicyPageProps) {

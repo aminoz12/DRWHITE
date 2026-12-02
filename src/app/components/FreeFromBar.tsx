@@ -1,12 +1,11 @@
 import { CircleX } from 'lucide-react';
 
 // What CLINIWHITE leaves out, crossed through on a slow scrolling band.
-// Every word must stay true: the peroxides are covered by the peroxide-free
-// formulas, trays by the strips format, the rest by the at-home routine (the
+// Every word must stay true: the peroxides are covered by every formula
+// being made without hydrogen or carbamide peroxide, trays by the strips format, the rest by the at-home routine (the
 // same claims as the comparison table). Add ingredient words (SLS, parabens…)
 // only once the product labels confirm them.
 const LEFT_OUT = [
-  'Peroxide',
   'Hydrogen peroxide',
   'Carbamide peroxide',
   'Trays',

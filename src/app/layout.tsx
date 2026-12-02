@@ -7,6 +7,8 @@ import Analytics from "./components/Analytics";
 import RouteTracker from "./components/RouteTracker";
 import RevealObserver from "./components/RevealObserver";
 import { SOCIALS, CONTACT, COMPANY, SITE_URL } from "@/lib/siteConfig";
+import { OG_BASE, OG_IMAGE, ORGANIZATION_ID, TWITTER_CREATOR, WEBSITE_ID } from "@/lib/seo";
+import { EU_COUNTRIES } from "@/lib/market";
 
 // One variable family for the whole site: its wide cut (wdth 125) sets the
 // wordmark and uppercase headlines, the regular cut sets everything you read.
@@ -21,7 +23,6 @@ const monaSans = Mona_Sans({
 const SITE_NAME = "CLINIWHITE";
 const SITE_DESCRIPTION =
   "At-home teeth whitening and colour-correcting oral care for a brighter-looking smile. Explore CLINIWHITE products worldwide.";
-const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -56,30 +57,20 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
+  // Homepage social tags. Other pages set their own via pageMetadata().
   openGraph: {
-    type: "website",
-    locale: "en_GB",
+    ...OG_BASE,
     url: SITE_URL,
-    siteName: SITE_NAME,
     title: "Stained Teeth? Get a Brighter Smile at Home | CLINIWHITE",
     description: SITE_DESCRIPTION,
-    images: [
-      {
-        // Pre-cropped 1200x630 share image (hero.jpeg itself is 2752x1321;
-        // declaring the wrong size made link previews crop unpredictably).
-        url: "/og.jpg",
-        width: 1200,
-        height: 630,
-        alt: "CLINIWHITE at-home teeth whitening for a brighter smile",
-      },
-    ],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "Stained Teeth? Get a Brighter Smile at Home | CLINIWHITE",
     description: SITE_DESCRIPTION,
-    images: ["/og.jpg"],
-    creator: "@cliniwhite",
+    images: [OG_IMAGE.url],
+    creator: TWITTER_CREATOR,
   },
   robots: {
     index: true,
@@ -99,11 +90,18 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico",
     apple: "/apple-touch-icon.png",
   },
+  // Search Console and Bing Webmaster Tools "HTML tag" codes come from the
+  // environment, so verifying needs a Vercel variable, not a code change.
+  // (Verifying by DNS instead needs neither.)
   verification: {
-    // google: "your-google-verification-code",
-    // other: { 'msvalidate.01': 'your-bing-verification-code' },
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+      : {}),
     other: {
       "p:domain_verify": "6471094dab5014890941d15df1b902e2",
+      ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+        ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+        : {}),
     },
   },
 };
@@ -143,9 +141,11 @@ const organizationSchema = {
     postalCode: COMPANY.postalCode,
     addressCountry: COMPANY.country,
   },
+  // The 30-day guarantee covers every order, so the policy applies to every
+  // market we price in (Google reads it for products in those countries).
   hasMerchantReturnPolicy: {
     "@type": "MerchantReturnPolicy",
-    applicableCountry: "GB",
+    applicableCountry: ["GB", "US", ...EU_COUNTRIES],
     returnPolicyCountry: "GB",
     returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
     merchantReturnDays: 30,
@@ -158,7 +158,7 @@ const organizationSchema = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": `${SITE_URL}/#website`,
+  "@id": WEBSITE_ID,
   name: SITE_NAME,
   url: SITE_URL,
   publisher: { "@id": ORGANIZATION_ID },

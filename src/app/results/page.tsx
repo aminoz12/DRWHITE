@@ -9,12 +9,13 @@ import SectionHeading from '@/app/components/SectionHeading';
 import Marker from '@/app/components/Marker';
 import { STATS as SITE_STATS } from '@/lib/siteConfig';
 import { CUSTOMER_RESULTS } from '@/lib/results';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Real Results — Before & After Transformations',
-  alternates: { canonical: '/results' },
   description: `See real customer before and after results from CLINIWHITE professional teeth whitening. Over ${SITE_STATS.reviewsLabel} verified reviews and transformations.`,
-};
+  path: '/results',
+});
 
 // Product and customer photography — described honestly (no invented reviews,
 // names or shade claims; those belong to the customer gallery).

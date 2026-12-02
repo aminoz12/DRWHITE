@@ -13,9 +13,20 @@ const COLUMNS = [
     title: 'Shop',
     links: [
       { label: 'Shop all', href: '/shop' },
-      { label: 'Bundles', href: '/bundles' },
+      { label: 'Purple whitening', href: '/purple-teeth-whitening' },
+      { label: 'Peroxide-free whitening', href: '/peroxide-free-teeth-whitening' },
+      { label: 'Whitening kits', href: '/bundles' },
       { label: 'Results', href: '/results' },
-      { label: 'About', href: '/about' },
+    ],
+  },
+  {
+    title: 'Learn',
+    links: [
+      { label: 'All guides', href: '/guides' },
+      { label: 'Does purple toothpaste work?', href: '/guides/does-purple-toothpaste-work' },
+      { label: 'PAP vs peroxide', href: '/guides/pap-vs-peroxide' },
+      { label: 'Whitening sensitive teeth', href: '/guides/whitening-sensitive-teeth' },
+      { label: 'About us', href: '/about' },
     ],
   },
   {
@@ -58,8 +69,8 @@ export default function Footer({ country }: { country?: string } = {}) {
         </div>
 
         {/* Links */}
-        <div className="grid grid-cols-2 gap-x-6 gap-y-12 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div className="col-span-2 md:col-span-1">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 py-14 md:grid-cols-4 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
+          <div className="col-span-2 md:col-span-4 lg:col-span-1">
             <p className="font-display font-wide text-xl font-black tracking-[-0.02em]">CLINIWHITE</p>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/65">
               Peroxide-free, colour-correcting oral care for a brighter-looking smile, made to fit your routine.

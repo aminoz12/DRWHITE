@@ -9,13 +9,14 @@ import ContactForm from './ContactForm';
 import CopyEmail from './CopyEmail';
 import SocialIcon, { socialLabel } from '@/app/components/SocialIcon';
 import { CONTACT, COMPANY, SOCIALS, FOLLOW_US, SITE_URL } from '@/lib/siteConfig';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Contact Us',
-  alternates: { canonical: '/contact' },
   description:
     'Get in touch with the CLINIWHITE team. Questions about your order, our PAP whitening products, or partnerships — we reply within 24 hours.',
-};
+  path: '/contact',
+});
 
 const QUICK_HELP = [
   {

@@ -46,3 +46,26 @@ export const USAGE_ANSWER: Record<ProductKind, string> = {
   other:
     'Use as directed on the packaging, once daily for best results. Every CLINIWHITE product is designed to work alongside the rest of the V34 range.',
 };
+
+const colourCorrector = (name: string) =>
+  `${name} is a colour corrector. Its violet pigment coats the surface of your teeth and cancels out yellow tones (violet and yellow sit opposite each other on the colour wheel), so teeth look brighter straight after use. It is a cosmetic, optical effect rather than bleaching: it fades as you eat and drink, which is why it is made for daily use.`;
+
+/**
+ * Answer to "How does it work?" per product type, or null where the type has
+ * nothing specific to explain. Only claims the guides back with sources.
+ */
+export function howItWorksAnswer(kind: ProductKind, name: string): string | null {
+  switch (kind) {
+    case 'serum':
+    case 'foam':
+    case 'toothpaste':
+    case 'powder':
+    case 'mouthwash':
+      return colourCorrector(name);
+    // PAP+ per the pack: PAP plus a violet colour corrector in one strip.
+    case 'strips':
+      return `${name} use PAP+: PAP, a whitening ingredient used instead of hydrogen or carbamide peroxide, together with a violet colour corrector. The violet brightens the look of your teeth as soon as you peel the strip off, while PAP works on surface stains gradually over the 14-day course.`;
+    default:
+      return null;
+  }
+}

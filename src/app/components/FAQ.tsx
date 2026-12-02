@@ -4,21 +4,33 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Plus } from 'lucide-react';
 import { CONTACT } from '@/lib/siteConfig';
-import { getProductKind, USAGE_ANSWER } from '@/lib/productKind';
+import { getProductKind, howItWorksAnswer, USAGE_ANSWER } from '@/lib/productKind';
+import { getKit, listItems } from '@/lib/kits';
 import Marker from './Marker';
 import SectionHeading from './SectionHeading';
 
-// `productTitle` tailors the usage answer to the product being viewed. Without
-// it (homepage) the answer describes the strips, the flagship product.
-// Shipping and refund answers mirror the policies word for word in substance.
+// `productTitle` tailors the usage, how-it-works and kit answers to the product
+// being viewed. Without it (homepage) the answers describe the strips, the
+// flagship product. Shipping and refund answers mirror the policies word for
+// word in substance.
 function buildFaqs(productTitle?: string) {
   const kind = getProductKind(productTitle ?? 'strips');
   const productName = productTitle ?? 'CLINIWHITE whitening strips';
+  const howItWorks = productTitle ? howItWorksAnswer(kind, productName) : null;
+  const kit = productTitle && kind === 'bundle' ? getKit(productTitle) : undefined;
   return [
     {
-      question: 'How many shades different should I see?',
-      answer: 'Most customers see a difference of 2-8 shades after a full 14-day treatment. Individual results vary depending on the initial shade of your teeth and your lifestyle habits (like coffee or wine consumption).',
+      // No shade count: a number needs evidence behind it (UK advertising
+      // rules), and this answer is quoted from the FAQ structured data.
+      question: 'How much whiter will my teeth look?',
+      answer: 'The V34 colour correctors brighten the look of your teeth straight away, and that effect is temporary. The strips work gradually over the full 14-day course. How much difference you see depends on your starting shade and habits like coffee, tea or red wine, so results vary from person to person.',
     },
+    ...(kit
+      ? [{ question: `What's in the ${kit.name}?`, answer: `The ${kit.name} contains ${listItems(kit.items)}.` }]
+      : []),
+    ...(howItWorks
+      ? [{ question: `How ${kind === 'strips' ? 'do' : 'does'} ${productName} work?`, answer: howItWorks }]
+      : []),
     {
       question: `How do I use ${productName}?`,
       answer: USAGE_ANSWER[kind],
@@ -42,8 +54,8 @@ function buildFaqs(productTitle?: string) {
   ];
 }
 
-// withSchema: emit the FAQPage JSON-LD only once site-wide (on the homepage) —
-// duplicating the same FAQPage entity on many URLs dilutes it for Google.
+// withSchema: emit the FAQPage JSON-LD where the questions are specific to the
+// page (homepage, product pages) — never the same generic set on many URLs.
 export default function FAQ({
   withSchema = false,
   productTitle,

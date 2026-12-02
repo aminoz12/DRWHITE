@@ -31,7 +31,7 @@ export const SHOP_CATEGORIES: ShopCategory[] = [
   {
     id: 'strips',
     label: 'Whitening strips',
-    blurb: 'Peroxide-free PAP strips, 30 minutes a day',
+    blurb: 'PAP+ strips, 30 minutes a day',
     image: '/images/reviews/2.webp',
     kinds: ['strips'],
   },

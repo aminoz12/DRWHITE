@@ -18,15 +18,18 @@ const subscribeToHydration = () => () => {};
 // True, verifiable perks rotated in the announcement bar — never a fake offer.
 const PERKS = [
   '30-Day Money-Back Guarantee',
-  'Peroxide-Free PAP Formula',
+  'No Hydrogen or Carbamide Peroxide',
   `Rated ${STATS.ratingLabel} by ${STATS.customers} Customers`,
   'Worldwide Tracked Shipping',
   'Product Directions Included',
 ];
 
+// `wide`: shown from 1280px only — a fifth link would run into the centred
+// wordmark on smaller laptops. The mobile menu and footer always list it.
 const NAV = [
   { label: 'Bundles', href: '/bundles' },
   { label: 'Results', href: '/results' },
+  { label: 'Guides', href: '/guides', wide: true },
   { label: 'About', href: '/about' },
 ];
 
@@ -34,6 +37,7 @@ const MENU_LINKS = [
   { label: 'Shop all', href: '/shop' },
   { label: 'Bundles & sets', href: '/bundles' },
   { label: 'Real results', href: '/results' },
+  { label: 'Guides', href: '/guides' },
   { label: 'About us', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ];
@@ -180,7 +184,7 @@ export default function Header({ country }: { country?: string } = {}) {
                   href={item.href}
                   onMouseEnter={closeShopSoon}
                   aria-current={pathname === item.href ? 'page' : undefined}
-                  className={`${navLink} ${pathname === item.href ? 'after:scale-x-100' : ''}`}
+                  className={`${navLink} ${item.wide ? 'hidden xl:inline-block' : ''} ${pathname === item.href ? 'after:scale-x-100' : ''}`}
                 >
                   {item.label}
                 </Link>

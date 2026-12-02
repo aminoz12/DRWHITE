@@ -10,7 +10,7 @@ type Cell = boolean | string;
 // Only claims that hold by definition: peroxide strips and in-chair whitening
 // use peroxide, aren't brushed on, and in-chair isn't done at home.
 const ROWS: { label: string; us: Cell; strips: Cell; dentist: Cell }[] = [
-  { label: 'Peroxide-free formula', us: true, strips: false, dentist: false },
+  { label: 'No hydrogen or carbamide peroxide', us: true, strips: false, dentist: false },
   { label: 'Brightens every time you brush', us: true, strips: false, dentist: false },
   { label: 'Done at home, on your schedule', us: true, strips: true, dentist: false },
   { label: '30-day money-back guarantee', us: true, strips: 'Varies', dentist: 'Varies' },
@@ -71,7 +71,7 @@ export default async function CompareTable() {
           }
           description={
             <>
-              <strong className="whitespace-nowrap">No peroxide.</strong>{' '}
+              <strong className="whitespace-nowrap">No hydrogen peroxide.</strong>{' '}
               <strong className="whitespace-nowrap">No appointment.</strong>{' '}
               <strong className="whitespace-nowrap">No big bill.</strong>
               <br />

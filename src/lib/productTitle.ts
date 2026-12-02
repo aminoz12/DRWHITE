@@ -8,8 +8,13 @@
 // in Shopify: the whitening strips pack holds 14 strips, not 12.
 const FIXES: [RegExp, string][] = [[/\(12-Strip\)/i, '(14-Strip)']];
 
+/** The one official brand spelling, for Shopify copy that says "CliniWhite" or "CLINI WHITE". */
+export function brandSpelling(text: string): string {
+  return text.replace(/\bclini\s*white\b(?!\.\w)/gi, 'CLINIWHITE');
+}
+
 export function displayTitle(title: string): string {
-  let t = title.replace(/\bclini\s+white\b/gi, 'CLINIWHITE');
+  let t = brandSpelling(title);
   for (const [pattern, replacement] of FIXES) t = t.replace(pattern, replacement);
   return t.trim();
 }

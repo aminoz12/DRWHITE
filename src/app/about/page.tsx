@@ -6,17 +6,18 @@ import Footer from '@/app/components/Footer';
 import SectionHeading from '@/app/components/SectionHeading';
 import Marker from '@/app/components/Marker';
 import { STATS } from '@/lib/siteConfig';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'About Us — Professional Teeth Whitening',
-  alternates: { canonical: '/about' },
   description: "CLINIWHITE makes peroxide-free, at-home teeth whitening and colour-correcting oral care. Learn about our mission and our approach to a brighter-looking smile.",
-};
+  path: '/about',
+});
 
 const BELIEFS = [
   {
     title: 'Peroxide-free by design',
-    text: 'Traditional whitening relies on hydrogen peroxide: effective, but known for leaving teeth feeling sensitive. Our range is built on peroxide-free formulas instead, PAP whitening and V34 colour-correcting care, designed to be gentle enough for every day.',
+    text: 'Traditional whitening relies on hydrogen peroxide: effective, but known for leaving teeth feeling sensitive. Our range is made without hydrogen or carbamide peroxide instead: PAP+ whitening strips and V34 colour-correcting care, designed to be gentle enough for every day.',
   },
   {
     title: 'Made for real routines',
@@ -33,7 +34,7 @@ const NUMBERS = [
   { value: `${STATS.ratingLabel}★`, label: 'Average rating' },
   { value: STATS.countries, label: 'Countries shipped to' },
   { value: '30 min', label: 'Daily strips routine' },
-  { value: '0%', label: 'Peroxide' },
+  { value: '0%', label: 'Hydrogen peroxide' },
   { value: '30-day', label: 'Money-back guarantee' },
 ];
 

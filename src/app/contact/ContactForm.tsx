@@ -79,7 +79,7 @@ export default function ContactForm() {
         <p className="mb-8 max-w-sm text-base leading-relaxed text-gray-600">
           Thanks for reaching out, {fields.name.split(' ')[0] || 'friend'}. Our team will get
           back to you at <span className="font-semibold text-grape">{fields.email}</span> within
-          24 hours (Mon&ndash;Fri).
+          24 hours (Mon–Fri).
         </p>
         <button
           type="button"

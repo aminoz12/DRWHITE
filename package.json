@@ -6,7 +6,10 @@
     "dev": "node scripts/run-next.mjs dev",
     "build": "node scripts/run-next.mjs build",
     "start": "node scripts/run-next.mjs start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "images": "node scripts/gen-images.mjs",
+    "images:launch": "node scripts/gen-images.mjs --file docs/launch-15-posters.md",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

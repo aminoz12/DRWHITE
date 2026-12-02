@@ -10,7 +10,7 @@ const TAGLINE: Record<ProductKind, string> = {
   toothpaste: 'Daily purple toothpaste',
   powder: 'Colour-correcting powder',
   mouthwash: 'On-the-go rinse sachets',
-  strips: '30-minute PAP strips',
+  strips: '30-minute PAP+ strips',
   toothbrush: 'Sonic toothbrush',
   bundle: 'Complete routine set',
   other: 'Colour-correcting care',
@@ -44,7 +44,7 @@ const BENEFITS: Record<ProductKind, string[]> = {
     'Peroxide-free formula',
   ],
   strips: [
-    'PAP whitening — peroxide-free',
+    'PAP+ whitening with a violet colour corrector',
     '30 minutes a day for 14 days',
     'Targets surface stains',
   ],
@@ -98,7 +98,7 @@ const CARD: Record<ProductKind, { headline: string; description: string; name: s
   },
   strips: {
     headline: 'Your 14-day reset',
-    description: 'Peroxide-free PAP strips: 30 minutes a day for 14 days, while you get on with yours.',
+    description: 'PAP+ strips with a violet colour corrector: 30 minutes a day for 14 days, while you get on with yours.',
     name: 'Strips',
   },
   toothbrush: {

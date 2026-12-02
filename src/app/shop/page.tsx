@@ -6,13 +6,15 @@ import Footer from '@/app/components/Footer';
 import SectionHeading from '@/app/components/SectionHeading';
 import Marker from '@/app/components/Marker';
 import ShopGrid from './ShopGrid';
+import { pageMetadata } from '@/lib/seo';
 
 
-export const metadata: Metadata = {
-  title: 'Shop All Products',
-  alternates: { canonical: '/shop' },
-  description: 'Explore our full range of professional-grade teeth whitening kits, strips, and accessories.',
-};
+export const metadata: Metadata = pageMetadata({
+  title: 'Shop Teeth Whitening Products',
+  description:
+    'Shop CLINIWHITE at-home teeth whitening: PAP+ whitening strips, V34 purple toothpaste, colour-corrector serum, foam, powder and money-saving bundles.',
+  path: '/shop',
+});
 
 export default async function ShopPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
   const country = await getServerCountry();
