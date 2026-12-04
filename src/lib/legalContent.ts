@@ -29,7 +29,7 @@ export const POLICIES: Policy[] = [
       {
         heading: "Who we are",
         body: [
-          `${BRAND_NAME} is operated by ${COMPANY.legalName}, registered in the United Kingdom at ${COMPANY.street}, ${COMPANY.city}, ${COMPANY.country}, ${COMPANY.postalCode}.`,
+          `${BRAND_NAME} is operated by ${COMPANY.legalName}, a company registered in ${COMPANY.registeredIn} (company no. ${COMPANY.companyNumber}), registered office ${COMPANY.street}, ${COMPANY.city}, ${COMPANY.postalCode}, United Kingdom.`,
           `We are the data controller responsible for your personal data. You can reach us at ${CONTACT.email}.`,
         ],
       },
@@ -86,7 +86,7 @@ export const POLICIES: Policy[] = [
       {
         heading: "Overview",
         body: [
-          `This website is operated by ${COMPANY.legalName}. Throughout the site, the terms "we", "us" and "our" refer to ${BRAND_NAME}.`,
+          `This website is operated by ${COMPANY.legalName}, registered in ${COMPANY.registeredIn} (company no. ${COMPANY.companyNumber}). Throughout the site, the terms "we", "us" and "our" refer to ${BRAND_NAME}.`,
         ],
       },
       {

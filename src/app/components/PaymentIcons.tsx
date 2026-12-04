@@ -22,13 +22,6 @@ const AmexIcon = () => (
   </svg>
 );
 
-const PayPalIcon = () => (
-  <svg viewBox="0 0 48 32" className="h-5 w-auto border border-gray-100 rounded-sm">
-    <rect width="48" height="32" rx="4" fill="white"/>
-    <text x="24" y="20" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#003087">PayPal</text>
-  </svg>
-);
-
 const ApplePayIcon = () => (
   <svg viewBox="0 0 48 32" className="h-5 w-auto border border-gray-100 rounded-sm">
     <rect width="48" height="32" rx="4" fill="black"/>
@@ -43,6 +36,8 @@ const GPayIcon = () => (
   </svg>
 );
 
+// Only methods the Shopify checkout actually offers. PayPal was shown here but
+// isn't enabled at checkout (audit, Dec 2026): add its logo back only once it is.
 export default function PaymentIcons({ className }: { className?: string }) {
   return (
     <div className={`flex flex-wrap items-center gap-2 ${className}`}>
@@ -51,7 +46,6 @@ export default function PaymentIcons({ className }: { className?: string }) {
       <AmexIcon />
       <ApplePayIcon />
       <GPayIcon />
-      <PayPalIcon />
     </div>
   );
 }

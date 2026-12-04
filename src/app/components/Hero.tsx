@@ -72,8 +72,10 @@ export default function Hero() {
 
             {/* Headline */}
             <h1 className={`${heroDisplay.className} text-[clamp(1.9rem,7.5vw,3.25rem)] font-extrabold leading-[1.08] tracking-tight text-[#231b50]`}>
-              <span className="block">Teeth Whitening</span>
-              <span className="block">that adapts</span>
+              {/* {' '} keeps the words apart in the page text (search engines,
+                  screen readers); the spans still break the lines visually. */}
+              <span className="block">Teeth Whitening</span>{' '}
+              <span className="block">that adapts</span>{' '}
               <span className="block">to you</span>
             </h1>
 

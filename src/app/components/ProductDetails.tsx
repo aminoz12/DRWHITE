@@ -556,8 +556,28 @@ export default function ProductDetails({
                 </Accordion>
               )}
               <Accordion title="Ingredients & Safety" id="ingredients" activeId={activeAccordion} onToggle={setActiveAccordion}>
-                <div className="pb-6 text-base leading-relaxed text-gray-600">
-                  Ingredients and suitability vary by product. Refer to the ingredient panel and directions on this product&apos;s packaging before use. If irritation occurs, discontinue use and consult a dental professional.
+                <div className="space-y-3 pb-6 text-base leading-relaxed text-gray-600">
+                  <p>Ingredients vary by product: check the ingredient panel and directions on the pack before use.</p>
+                  <p>Speak to your dentist before using it if you:</p>
+                  <ul className="list-disc space-y-1 pl-5 marker:text-violet">
+                    <li>are pregnant or breastfeeding</li>
+                    <li>are under 18</li>
+                    <li>have gum disease, tooth decay, or very sensitive or damaged teeth</li>
+                    <li>wear braces or another fixed appliance</li>
+                    <li>have crowns, veneers or fillings at the front (they won’t change colour)</li>
+                  </ul>
+                  <p>
+                    Cosmetic use. Results vary from person to person. If irritation occurs, stop using it and speak to a
+                    dental professional. More in our guides to{' '}
+                    <Link href="/guides/whitening-sensitive-teeth" className="font-semibold text-grape underline underline-offset-4 hover:text-violet">
+                      sensitive teeth
+                    </Link>{' '}
+                    and{' '}
+                    <Link href="/guides/whitening-crowns-veneers-fillings" className="font-semibold text-grape underline underline-offset-4 hover:text-violet">
+                      dental work
+                    </Link>
+                    .
+                  </p>
                 </div>
               </Accordion>
               <Accordion title="Guarantee & Support" id="guarantee" activeId={activeAccordion} onToggle={setActiveAccordion}>

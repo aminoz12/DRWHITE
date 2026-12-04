@@ -61,16 +61,62 @@ product. The 4.8 / 5,642 store rating can't be marked up as product reviews.
 - **Ingredient lists (INCI) for every product**, copied from the packaging.
   Shopify has none today. Shoppers and AI assistants both look for them, and
   "what's in it" questions are where competitors without them lose.
-- **The strips' Shopify description.** The box says PAP+ (PAP plus a violet
-  colour corrector); the site now says the same. Add "PAP+" to the Shopify
-  description too, so the feeds and the site agree.
+- **The strips' Shopify description** still says "works instantly", "visible
+  results in minutes" and doesn't mention PAP+. It feeds the product page, the
+  meta description and the Google/Pinterest feeds. Paste this instead
+  (Shopify → Products → V34 Colour Corrector Strips → Description):
+
+  > CLINIWHITE PAP+ whitening strips: 14 strips, one 14-day course. Each
+  > strip combines PAP, a whitening ingredient used instead of hydrogen or
+  > carbamide peroxide, with a violet colour corrector. The violet brightens
+  > the look of your teeth as soon as you peel the strip off; PAP works on
+  > surface stains gradually over the 14 days.
+  >
+  > How to use: make sure your teeth are clean and dry, apply the upper and
+  > lower strips, leave them on for 30 minutes, then remove and discard. Use
+  > once a day for 14 days.
+  >
+  > No hydrogen or carbamide peroxide. Cosmetic use. Results vary from person
+  > to person.
+
 - **A dentist or dental hygienist to review the guides.** Health content ranks
   and gets cited better with a named, qualified reviewer. If you find one
   (GDC-registered), I'll add "Reviewed by …" with their credentials to each
   guide and to the structured data.
-- **Shopify admin fixes** still open: create the `WELCOME10` discount code (the
-  popup promises it), and rename the strips product from "(12-Strip)" to
-  "(14-Strip)".
+- **Product photo alt text.** Product images have no alt text in Shopify, so
+  the site falls back to the product name. Shopify → Products → click each
+  image → "Add alt text" with a short description ("Box of 14 CLINIWHITE
+  PAP+ whitening strips"). The site and feeds pick it up automatically.
+- **SKUs and barcodes** in Shopify (Products → variant → SKU / Barcode). The
+  product structured data and the Merchant feed include them once they exist.
+- **Captions for the five testimonial videos.** Send me the transcripts (or
+  the videos' spoken lines) and I'll add caption tracks.
+
+## 4b. Shopify checkout fixes (from Ayoub's checkout test, 2 Dec)
+
+In order of impact. All in Shopify admin; none need code.
+
+1. **Create the `WELCOME10` discount code** (Discounts → Create → Amount off
+   order, 10%, one use per customer). Checked on 4 Dec: Shopify still rejects
+   it. The popup and footer promise it, so every sign-up currently hits a dead
+   code at checkout.
+2. **Show the discount field at checkout.** Settings → Checkout → check the
+   checkout editor still shows "Discount code" (on mobile it sits inside the
+   order summary).
+3. **PayPal.** It isn't enabled at checkout, so its logo has been removed from
+   the site. If you enable it (Settings → Payments), tell me and I'll put the
+   logo back.
+4. **Brand the checkout.** Settings → Checkout → Customize: add the CLINIWHITE
+   logo and the navy/violet colours. The header currently shows "CLINI WHITE"
+   as plain text.
+5. **Policies in the checkout footer.** Settings → Policies: fill in Refund
+   and Shipping (copy from www.cliniwhite.com/policies/…) so they show next to
+   Privacy and Terms.
+6. **Shop account wording** ("By paying, you agree to create a Shop
+   account"): Settings → Payments → Shop Pay, review whether to keep it.
+7. **Markets.** EU, UK, Morocco and US are open. Check each market prices in
+   its own currency (Settings → Markets), or limit shipping to the countries
+   you actually serve.
 
 ## 5. Claims: what changed, and one check for your safety assessor
 

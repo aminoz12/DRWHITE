@@ -80,6 +80,9 @@ export default function Footer({ country }: { country?: string } = {}) {
               {COMPANY.addressLines.map((line) => (
                 <p key={line}>{line}</p>
               ))}
+              <p>
+                Company no. {COMPANY.companyNumber}, registered in {COMPANY.registeredIn}
+              </p>
             </div>
             <a href={`mailto:${CONTACT.email}`} className="mt-2 inline-block py-1.5 text-sm text-white/80 underline underline-offset-4 hover:text-white">
               {CONTACT.email}

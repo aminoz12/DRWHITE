@@ -21,13 +21,15 @@ const monaSans = Mona_Sans({
 });
 
 const SITE_NAME = "CLINIWHITE";
+// Homepage title: the two things people search for, then the brand (55 chars).
+const HOME_TITLE = "Teeth Whitening Strips & Purple Toothpaste | CLINIWHITE";
 const SITE_DESCRIPTION =
   "At-home teeth whitening and colour-correcting oral care for a brighter-looking smile. Explore CLINIWHITE products worldwide.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Stained Teeth? Get a Brighter Smile at Home | CLINIWHITE",
+    default: HOME_TITLE,
     template: "%s | CLINIWHITE",
   },
   description: SITE_DESCRIPTION,
@@ -61,13 +63,13 @@ export const metadata: Metadata = {
   openGraph: {
     ...OG_BASE,
     url: SITE_URL,
-    title: "Stained Teeth? Get a Brighter Smile at Home | CLINIWHITE",
+    title: HOME_TITLE,
     description: SITE_DESCRIPTION,
     images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Stained Teeth? Get a Brighter Smile at Home | CLINIWHITE",
+    title: HOME_TITLE,
     description: SITE_DESCRIPTION,
     images: [OG_IMAGE.url],
     creator: TWITTER_CREATOR,
@@ -121,6 +123,12 @@ const organizationSchema = {
   "@id": ORGANIZATION_ID,
   name: SITE_NAME,
   legalName: COMPANY.legalName,
+  identifier: {
+    "@type": "PropertyValue",
+    propertyID: "Companies House",
+    value: COMPANY.companyNumber,
+  },
+  foundingDate: "2026-05-19",
   url: SITE_URL,
   // Google requires a crawlable raster logo of at least 112x112px; an .ico
   // is ignored for the Organization/OnlineStore knowledge panel.

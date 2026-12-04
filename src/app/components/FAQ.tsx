@@ -44,6 +44,22 @@ function buildFaqs(productTitle?: string) {
       answer: 'Our products are safe for dental work, but please note that only natural teeth will whiten. Crowns and veneers will remain their original shade.',
     },
     {
+      question: 'Can I use it with braces?',
+      answer: 'Wait until your braces come off. Whitening and colour correction only reach the tooth surface they touch, so the areas under brackets would stay darker and show as patches afterwards. Check with your orthodontist first.',
+    },
+    {
+      question: 'How long do results last?',
+      answer: 'The V34 colour correctors give a temporary lift that wears off as you eat and drink, which is why they are made for daily use. The strips work gradually over the 14-day course and last longer, but coffee, tea, red wine and smoking bring staining back, so many people repeat a course or keep a colour corrector in their routine.',
+    },
+    ...(kind === 'strips'
+      ? [
+          {
+            question: 'Is PAP safe?',
+            answer: 'PAP is allowed in cosmetic tooth whitening in the UK and EU, within the limit on hydrogen peroxide a product may release, and lab studies of PAP gels found no damage to the enamel surface. Use the strips as directed and stop if you notice irritation.',
+          },
+        ]
+      : []),
+    {
       question: 'How much is shipping, and how fast is it?',
       answer: 'Every bundle ships free with express delivery. For single items, shipping is calculated at checkout based on your destination. Orders are processed within 1–2 business days; UK delivery usually takes 1–3 business days, Europe 3–7 and the rest of the world 7–14.',
     },

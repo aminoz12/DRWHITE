@@ -164,7 +164,9 @@ export default function CartDrawer() {
 
         {/* Items */}
         <div className="flex-1 overflow-y-auto">
-          {items.length === 0 ? (
+          {/* While the first item is on its way, show the overlay alone, not
+              "Your cart is empty" behind it. */}
+          {items.length === 0 && isLoading ? null : items.length === 0 ? (
             <div className="px-6 py-8">
               <p className="font-display font-wide text-xl font-extrabold uppercase text-grape">Your cart is empty</p>
               <p className="mt-2 text-sm text-gray-600">Start with a goal:</p>

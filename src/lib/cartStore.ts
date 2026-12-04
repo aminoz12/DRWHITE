@@ -105,7 +105,11 @@ export const useCartStore = create<CartState>()(
       closeCart: () => set({ isOpen: false }),
 
       addItem: async (variantId: string, quantity = 1, sellingPlanId?: string) => {
-        set({ isLoading: true });
+        // Open the drawer straight away; its loading overlay covers the wait
+        // for Shopify (several seconds on mobile), so the tap feels instant.
+        // If Shopify refuses the line, the drawer goes back to how it was.
+        const wasOpen = get().isOpen;
+        set({ isLoading: true, isOpen: true });
         try {
           const { cartId, discountCode } = get();
           // Only send sellingPlanId when there is one — Shopify rejects null.
@@ -124,7 +128,10 @@ export const useCartStore = create<CartState>()(
             cart = await createCart([line], discountCode ? [discountCode] : []);
           }
 
-          if (!cart) return false;
+          if (!cart) {
+            set({ isOpen: wasOpen });
+            return false;
+          }
 
           if (cart) {
             const snapshot = cartSnapshot(cart);
@@ -151,6 +158,7 @@ export const useCartStore = create<CartState>()(
           return true;
         } catch (err) {
           console.error('addItem error:', err);
+          set({ isOpen: wasOpen });
           return false;
         } finally {
           set({ isLoading: false });

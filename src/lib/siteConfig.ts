@@ -72,6 +72,9 @@ export const CURRENCY = {
 export const COMPANY = {
   legalName: "VIBZY LTD",
   displayName: "CLINIWHITE by VIBZY LTD",
+  /** Companies House number; UK law requires it (and where registered) on the website. */
+  companyNumber: "17228184",
+  registeredIn: "England and Wales",
   addressLines: ["82a James Carter Road, Mildenhall", "United Kingdom, IP28 7DE"],
   street: "82a James Carter Road",
   city: "Mildenhall",
