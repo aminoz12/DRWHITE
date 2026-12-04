@@ -5,6 +5,9 @@
 //   npm run indexnow                       every URL in the live sitemap
 //   npm run indexnow -- /guides /bundles   only these paths
 //
+// In Git Bash, prefix with MSYS_NO_PATHCONV=1: otherwise it rewrites
+// "/guides" into a Windows folder path and IndexNow rejects the URLs (422).
+//
 // Run it after a deploy has gone live. The key file lives in public/ so the
 // engines can confirm the site owns the key.
 
