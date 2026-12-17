@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import type { NextRequest } from 'next/server';
 import { META_PIXEL_ID, SITE_URL } from '@/lib/siteConfig';
 
@@ -13,9 +14,10 @@ const TOKEN = process.env.META_CAPI_TOKEN;
 const TEST_CODE = process.env.META_CAPI_TEST_CODE;
 const GRAPH_API = 'https://graph.facebook.com/v23.0';
 
-// Only what the site itself sends. Checkout and purchase events come from
-// Shopify's own Conversions API connection, so they are refused here.
-const EVENTS = new Set(['PageView', 'AddToCart']);
+// Only what the site itself sends. Checkout, payment and purchase events
+// happen on Shopify's checkout and come from its own Conversions API
+// connection, so they are refused here.
+const EVENTS = new Set(['PageView', 'ViewContent', 'AddToCart', 'Lead', 'Contact']);
 
 const bareHost = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 const SITE_HOST = bareHost(SITE_URL);
@@ -43,6 +45,15 @@ function cleanCustomData(raw: unknown) {
   if (typeof d.value === 'number' && Number.isFinite(d.value)) out.value = d.value;
   if (typeof d.currency === 'string' && /^[A-Z]{3}$/.test(d.currency)) out.currency = d.currency;
   return Object.keys(out).length ? out : undefined;
+}
+
+// Meta matches on the SHA-256 of the trimmed, lower-cased email; the raw
+// address is never sent on.
+function hashedEmail(value: unknown) {
+  if (typeof value !== 'string') return undefined;
+  const email = value.trim().toLowerCase();
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return undefined;
+  return [createHash('sha256').update(email).digest('hex')];
 }
 
 // The pixel sets _fbc only after its script loads, which can be after the
@@ -79,6 +90,7 @@ export async function POST(req: NextRequest) {
       client_user_agent: req.headers.get('user-agent'),
       fbp: req.cookies.get('_fbp')?.value,
       fbc: clickId(req, event_source_url),
+      em: hashedEmail((body as Record<string, unknown>).email),
     }).filter(([, v]) => v),
   );
 

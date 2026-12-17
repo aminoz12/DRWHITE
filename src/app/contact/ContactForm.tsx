@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Send, CheckCircle2, Loader2 } from 'lucide-react';
 import { CONTACT } from '@/lib/siteConfig';
+import { trackContact } from '@/lib/track';
 
 const TOPICS = [
   'Order & Shipping',
@@ -64,6 +65,7 @@ export default function ContactForm() {
         throw new Error(json.message || 'FormSubmit rejected the submission');
       }
       setStatus('sent');
+      trackContact(fields.email);
     } catch {
       setStatus('error');
     }

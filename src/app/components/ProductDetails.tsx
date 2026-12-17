@@ -20,6 +20,7 @@ import { getProductKind, type ProductKind } from '@/lib/productKind';
 import { productBenefits, productTagline } from '@/lib/productStyle';
 import { displayTitle, shortTitle } from '@/lib/productTitle';
 import { STATS } from '@/lib/siteConfig';
+import { trackViewContent } from '@/lib/track';
 
 // How the buyer counts this product. Liquids in a pump bottle read as
 // "bottles"; everything else — strips, sachets, tubes, jars, sets — is sold
@@ -250,6 +251,17 @@ export default function ProductDetails({
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  // One ViewContent per product page visit, at the one-time price.
+  useEffect(() => {
+    if (!selectedVariant) return;
+    trackViewContent({
+      contentId: selectedVariant.id,
+      contentName: product.title,
+      value: Number(selectedVariant.price.amount),
+      currency: selectedVariant.price.currencyCode,
+    });
+  }, [selectedVariant, product.title]);
 
   const images = product.images.edges.map(e => e.node);
   const handleAddToCart = async () => {

@@ -5,6 +5,7 @@ import { ArrowRight, Check, Copy, Loader2 } from 'lucide-react';
 import { subscribeEmail } from '@/lib/newsletter';
 import { useCartStore } from '@/lib/cartStore';
 import { WELCOME_OFFER } from '@/lib/siteConfig';
+import { trackLead } from '@/lib/track';
 
 // Email capture for the welcome offer, shared by the popup and the footer
 // band. Claiming subscribes the email in Shopify, then hands over the code
@@ -39,6 +40,7 @@ export default function WelcomeOfferForm({
       return;
     }
     setStatus('claimed');
+    trackLead(email);
     applyDiscountCode(WELCOME_OFFER.code);
     onClaimed?.();
   };
