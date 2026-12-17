@@ -6,15 +6,27 @@ import { META_PIXEL_ID } from "@/lib/siteConfig";
 //   NEXT_PUBLIC_GA_ID            e.g. G-XXXXXXXXXX   (Google Analytics 4)
 //   NEXT_PUBLIC_META_PIXEL_ID    e.g. 123456789012   (Meta / Facebook Pixel)
 //   NEXT_PUBLIC_TIKTOK_PIXEL_ID  e.g. CXXXXXXXXXXXX  (TikTok Pixel)
-// The supplied GA4 and Meta IDs are the production defaults (Meta's lives in
-// siteConfig, which the Conversions API route shares). Deployments can
-// override either through its env var if the account changes.
+//   NEXT_PUBLIC_UMAMI_WEBSITE_ID e.g. a UUID         (Umami Cloud)
+// The supplied GA4, Meta and Umami IDs are the production defaults (Meta's
+// lives in siteConfig, which the Conversions API route shares). Deployments
+// can override any of them through its env var if the account changes.
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-Y37NEJXMJM";
 const TIKTOK_PIXEL_ID = process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID;
+const UMAMI_WEBSITE_ID =
+  process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID ?? "8cb829ef-6089-4252-8c5a-4272c75aea9f";
 
 export default function Analytics() {
   return (
     <>
+      {/* Umami follows client-side navigations itself, so RouteTracker leaves it alone. */}
+      {UMAMI_WEBSITE_ID && (
+        <Script
+          src="https://cloud.umami.is/script.js"
+          data-website-id={UMAMI_WEBSITE_ID}
+          strategy="afterInteractive"
+        />
+      )}
+
       {GA_ID && (
         <>
           <Script
