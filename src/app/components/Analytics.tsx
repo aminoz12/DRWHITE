@@ -1,15 +1,15 @@
 import Script from "next/script";
+import { META_PIXEL_ID } from "@/lib/siteConfig";
 
 // Measurement/pixel IDs are read from public env vars at build time. Each block
-// renders only when its ID is configured, so the site ships analytics-ready
-// without hard-coding any account. Set these in .env.local (see .env.example):
+// renders only when its ID is configured. Set these in .env.local (see .env.example):
 //   NEXT_PUBLIC_GA_ID            e.g. G-XXXXXXXXXX   (Google Analytics 4)
 //   NEXT_PUBLIC_META_PIXEL_ID    e.g. 123456789012   (Meta / Facebook Pixel)
 //   NEXT_PUBLIC_TIKTOK_PIXEL_ID  e.g. CXXXXXXXXXXXX  (TikTok Pixel)
-// The supplied GA4 measurement ID is the production default. Deployments can
-// override it through NEXT_PUBLIC_GA_ID if the analytics property changes.
+// The supplied GA4 and Meta IDs are the production defaults (Meta's lives in
+// siteConfig, which the Conversions API route shares). Deployments can
+// override either through its env var if the account changes.
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-Y37NEJXMJM";
-const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 const TIKTOK_PIXEL_ID = process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID;
 
 export default function Analytics() {
@@ -45,7 +45,18 @@ export default function Analytics() {
               s.parentNode.insertBefore(t,s)}(window, document,'script',
               'https://connect.facebook.net/en_US/fbevents.js');
               fbq('init', '${META_PIXEL_ID}');
-              fbq('track', 'PageView');
+              // Landing-page view, mirrored to the Conversions API under the
+              // same event ID (as trackMeta in lib/track.ts does for later events).
+              (function () {
+                var pv = window.crypto && crypto.randomUUID ? crypto.randomUUID()
+                  : Date.now() + '.' + Math.random().toString(36).slice(2);
+                fbq('track', 'PageView', {}, { eventID: pv });
+                fetch('/api/meta-capi', {
+                  method: 'POST', keepalive: true,
+                  headers: { 'content-type': 'application/json' },
+                  body: JSON.stringify({ event_name: 'PageView', event_id: pv, event_source_url: location.href })
+                }).catch(function () {});
+              })();
             `}
           </Script>
           <noscript>

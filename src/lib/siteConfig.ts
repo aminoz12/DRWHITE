@@ -13,6 +13,15 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.cliniwhite.com";
 
+/**
+ * Meta dataset (pixel) ID. Public by nature (it ships in every page), so the
+ * production ID is the default; NEXT_PUBLIC_META_PIXEL_ID overrides it, and an
+ * empty value switches the pixel off. Shopify's Facebook & Instagram app must
+ * point at this same dataset so checkout events land alongside site events.
+ */
+export const META_PIXEL_ID =
+  process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "2680505105784306";
+
 export const BRAND_NAME = "CLINIWHITE";
 
 /** Verified, self-consistent social-proof figures used across the whole site. */

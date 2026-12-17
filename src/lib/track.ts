@@ -17,10 +17,33 @@ declare global {
   }
 }
 
+// Fires a Meta pixel event and mirrors it to /api/meta-capi, which forwards it
+// through the Conversions API so ad blockers and browser tracking limits don't
+// lose it. Both copies share one event ID, so Meta counts the event once.
+function trackMeta(eventName: string, customData?: Record<string, unknown>) {
+  if (!window.fbq) return;
+  const eventId =
+    typeof crypto !== 'undefined' && 'randomUUID' in crypto
+      ? crypto.randomUUID()
+      : `${Date.now()}.${Math.random().toString(36).slice(2)}`;
+  window.fbq('track', eventName, customData ?? {}, { eventID: eventId });
+  fetch('/api/meta-capi', {
+    method: 'POST',
+    keepalive: true,
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      event_name: eventName,
+      event_id: eventId,
+      event_source_url: window.location.href,
+      custom_data: customData,
+    }),
+  }).catch(() => {});
+}
+
 export function trackPageView(path: string) {
   if (typeof window === 'undefined') return;
   window.gtag?.('event', 'page_view', { page_path: path });
-  window.fbq?.('track', 'PageView');
+  trackMeta('PageView');
   window.ttq?.page();
 }
 
@@ -39,7 +62,7 @@ export function trackAddToCart({ contentId, contentName, value, currency, quanti
     value,
     items: [{ item_id: contentId, item_name: contentName, quantity }],
   });
-  window.fbq?.('track', 'AddToCart', {
+  trackMeta('AddToCart', {
     content_ids: [contentId],
     content_name: contentName,
     content_type: 'product',
