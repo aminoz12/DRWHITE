@@ -118,9 +118,15 @@ export async function POST(req: NextRequest) {
         body: JSON.stringify(payload),
       },
     );
-    if (!res.ok) console.error('Meta CAPI error', res.status, await res.text());
+    // A 502 marks an event Meta refused (bad token, bad field), so failures
+    // show in the browser's network tab and not only in Vercel's logs.
+    if (!res.ok) {
+      console.error('Meta CAPI error', res.status, await res.text());
+      return new Response(null, { status: 502 });
+    }
   } catch (err) {
     console.error('Meta CAPI error', err);
+    return new Response(null, { status: 502 });
   }
   return new Response(null, { status: 204 });
 }
