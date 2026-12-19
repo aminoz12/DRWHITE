@@ -26,6 +26,7 @@ export default function WelcomeOfferForm({
   const [status, setStatus] = useState<'idle' | 'sending' | 'claimed' | 'error'>('idle');
   const [copied, setCopied] = useState(false);
   const applyDiscountCode = useCartStore((s) => s.applyDiscountCode);
+  const setBuyerEmail = useCartStore((s) => s.setBuyerEmail);
   // Only say "added to your bag" once Shopify has actually accepted the code.
   const isApplied = useCartStore((s) => s.appliedDiscountCode === WELCOME_OFFER.code);
 
@@ -41,6 +42,7 @@ export default function WelcomeOfferForm({
     }
     setStatus('claimed');
     trackLead(email);
+    setBuyerEmail(email);
     applyDiscountCode(WELCOME_OFFER.code);
     onClaimed?.();
   };

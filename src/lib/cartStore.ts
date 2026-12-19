@@ -8,6 +8,7 @@ import {
   updateCartLines,
   removeCartLines,
   updateCartBuyerCountry,
+  updateCartBuyerEmail,
   updateCartDiscountCodes,
   normalizeCheckoutUrl,
   type Cart,
@@ -43,6 +44,12 @@ interface CartState {
   discountCode: string | null;
   /** The claimed code once Shopify has accepted it for the current cart. */
   appliedDiscountCode: string | null;
+  /**
+   * Email the shopper gave us (welcome offer). Attached to every cart so
+   * checkout starts with the contact step filled in and an abandoned
+   * checkout is recorded with an address Shopify's recovery email can reach.
+   */
+  buyerEmail: string | null;
 
   // Actions
   openCart: () => void;
@@ -57,6 +64,8 @@ interface CartState {
   setCountry: (country: string) => Promise<void>;
   /** Remember a code and apply it to the cart now (or to the next cart created). */
   applyDiscountCode: (code: string) => Promise<void>;
+  /** Remember the shopper's email and attach it to the cart now (or to the next cart created). */
+  setBuyerEmail: (email: string) => Promise<void>;
   clearCart: () => void;
 }
 
@@ -100,6 +109,7 @@ export const useCartStore = create<CartState>()(
       isLoading: false,
       discountCode: null,
       appliedDiscountCode: null,
+      buyerEmail: null,
 
       openCart: () => set({ isOpen: true }),
       closeCart: () => set({ isOpen: false }),
@@ -111,7 +121,7 @@ export const useCartStore = create<CartState>()(
         const wasOpen = get().isOpen;
         set({ isLoading: true, isOpen: true });
         try {
-          const { cartId, discountCode } = get();
+          const { cartId, discountCode, buyerEmail } = get();
           // Only send sellingPlanId when there is one — Shopify rejects null.
           const line = sellingPlanId
             ? { merchandiseId: variantId, quantity, sellingPlanId }
@@ -125,7 +135,7 @@ export const useCartStore = create<CartState>()(
           // once its checkout completes, and expires idle carts after ~10
           // days). Either way, start a fresh cart rather than failing silently.
           if (!cart) {
-            cart = await createCart([line], discountCode ? [discountCode] : []);
+            cart = await createCart([line], discountCode ? [discountCode] : [], buyerEmail ?? undefined);
           }
 
           if (!cart) {
@@ -232,6 +242,19 @@ export const useCartStore = create<CartState>()(
         }
       },
 
+      setBuyerEmail: async (email: string) => {
+        set({ buyerEmail: email });
+        const { cartId } = get();
+        // No cart yet — addItem passes the email when it creates one.
+        if (!cartId) return;
+        try {
+          const cart = await updateCartBuyerEmail(cartId, email);
+          if (cart) set({ checkoutUrl: normalizeCheckoutUrl(cart.checkoutUrl), ...cartSnapshot(cart) });
+        } catch (err) {
+          console.error('setBuyerEmail error:', err);
+        }
+      },
+
       clearCart: () =>
         set({
           cartId: null,
@@ -256,6 +279,7 @@ export const useCartStore = create<CartState>()(
         subtotalCurrency: state.subtotalCurrency,
         discountCode: state.discountCode,
         appliedDiscountCode: state.appliedDiscountCode,
+        buyerEmail: state.buyerEmail,
       }),
     }
   )

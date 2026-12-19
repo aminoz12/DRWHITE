@@ -555,7 +555,8 @@ const CART_FRAGMENT = `
 
 export async function createCart(
   lines: CartLineInput[],
-  discountCodes: string[] = []
+  discountCodes: string[] = [],
+  email?: string
 ): Promise<Cart | null> {
   const query = `
     mutation cartCreate($input: CartInput!, $country: CountryCode) @inContext(country: $country) {
@@ -570,7 +571,7 @@ export async function createCart(
   const country = getClientCountry();
   const response = await shopifyClientFetch({
     query,
-    variables: { input: { lines, discountCodes, buyerIdentity: { countryCode: country } }, country },
+    variables: { input: { lines, discountCodes, buyerIdentity: { countryCode: country, ...(email && { email }) } }, country },
   });
 
   if (response.errors || response.data?.cartCreate?.userErrors?.length) {
@@ -680,6 +681,36 @@ export async function updateCartBuyerCountry(
       'Cart buyer identity errors:',
       response.errors || response.data?.cartBuyerIdentityUpdate?.userErrors
     );
+    return null;
+  }
+
+  return response.data?.cartBuyerIdentityUpdate?.cart ?? null;
+}
+
+/**
+ * Attach the shopper's email to the cart (welcome-offer signups). Checkout
+ * then opens with the contact step filled in, so a checkout they abandon is
+ * recorded with an email and Shopify's recovery automation can reach them.
+ */
+export async function updateCartBuyerEmail(cartId: string, email: string): Promise<Cart | null> {
+  const query = `
+    mutation cartBuyerIdentityUpdate($cartId: ID!, $buyerIdentity: CartBuyerIdentityInput!, $country: CountryCode) @inContext(country: $country) {
+      cartBuyerIdentityUpdate(cartId: $cartId, buyerIdentity: $buyerIdentity) {
+        cart { ...CartFields }
+        userErrors { field message }
+      }
+    }
+    ${CART_FRAGMENT}
+  `;
+
+  const country = getClientCountry();
+  const response = await shopifyClientFetch({
+    query,
+    variables: { cartId, buyerIdentity: { countryCode: country, email }, country },
+  });
+
+  if (response.errors || response.data?.cartBuyerIdentityUpdate?.userErrors?.length) {
+    console.error('Cart buyer email errors:', response.errors || response.data?.cartBuyerIdentityUpdate?.userErrors);
     return null;
   }
 
