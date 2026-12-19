@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Plus } from 'lucide-react';
-import { CONTACT } from '@/lib/siteConfig';
+import { CONTACT, FREE_SHIPPING } from '@/lib/siteConfig';
 import { getProductKind, howItWorksAnswer, USAGE_ANSWER } from '@/lib/productKind';
 import { getKit, listItems } from '@/lib/kits';
 import Marker from './Marker';
@@ -61,7 +61,7 @@ function buildFaqs(productTitle?: string) {
       : []),
     {
       question: 'How much is shipping, and how fast is it?',
-      answer: 'Every bundle ships free with express delivery. For single items, shipping is calculated at checkout based on your destination. Orders are processed within 1–2 business days; UK delivery usually takes 1–3 business days, Europe 3–7 and the rest of the world 7–14.',
+      answer: `Orders of ${FREE_SHIPPING.label} or more ship free with tracked delivery, and every bundle qualifies. Below that, shipping is calculated at checkout based on your destination. Orders are processed within 1–2 business days; UK delivery usually takes 1–3 business days, Europe 3–7 and the rest of the world 7–14.`,
     },
     {
       question: 'What if it doesn’t work for me?',

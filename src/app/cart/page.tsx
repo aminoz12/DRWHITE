@@ -15,6 +15,8 @@ import { getClientCountry } from '@/lib/market';
 import type { ShopifyProductEdge } from '@/lib/shopify';
 import { formatMoney } from '@/lib/money';
 import { getProductKind } from '@/lib/productKind';
+import { freeShippingStatus } from '@/lib/shipping';
+import { FREE_SHIPPING } from '@/lib/siteConfig';
 import { shortTitle } from '@/lib/productTitle';
 import { SHOP_CATEGORIES } from '@/lib/categories';
 
@@ -42,8 +44,10 @@ export default function CartPage() {
     window.location.href = url;
   };
 
-  // Bundles ship free (shipping policy); nudge single-item carts towards one.
+  // Free shipping from FREE_SHIPPING.thresholdUsd (every bundle qualifies);
+  // nudge smaller carts towards the threshold or a set.
   const hasBundle = items.some((item) => getProductKind(item.title) === 'bundle');
+  const shipping = freeShippingStatus(subtotal, subtotalCurrency, hasBundle);
   const inCart = new Set(items.map((item) => item.title));
   const suggestions = upsellProducts.filter(({ node }) => !inCart.has(node.title)).slice(0, 4);
 
@@ -154,13 +158,17 @@ export default function CartPage() {
               </div>
               <p className="mt-2 text-xs text-gray-500">Shipping and taxes calculated at checkout.</p>
 
-              <p className={`mt-5 flex items-start gap-2 rounded-xl px-3 py-2.5 text-xs ${hasBundle ? 'bg-violet-soft font-bold text-violet' : 'bg-lavender text-grape'}`}>
+              <p className={`mt-5 flex items-start gap-2 rounded-xl px-3 py-2.5 text-xs ${shipping.free ? 'bg-violet-soft font-bold text-violet' : 'bg-lavender text-grape'}`}>
                 <Truck className="h-4 w-4 shrink-0" />
-                {hasBundle ? (
-                  'Your order ships free with express delivery.'
+                {shipping.free ? (
+                  'Your order ships free with tracked delivery.'
                 ) : (
                   <span>
-                    Add any set for <strong>free express shipping</strong>.{' '}
+                    {shipping.remaining ? (
+                      <>Add <strong>{shipping.remaining}</strong> more for free shipping, or add any set.</>
+                    ) : (
+                      <><strong>Free shipping</strong> on every set and on orders over {FREE_SHIPPING.label}.</>
+                    )}{' '}
                     <Link href="/bundles" className="font-bold underline underline-offset-2">
                       See sets
                     </Link>

@@ -10,6 +10,8 @@ import { getClientCountry } from '@/lib/market';
 import { SHOP_CATEGORIES } from '@/lib/categories';
 import { formatMoney } from '@/lib/money';
 import { getProductKind } from '@/lib/productKind';
+import { freeShippingStatus } from '@/lib/shipping';
+import { FREE_SHIPPING } from '@/lib/siteConfig';
 import { shortTitle } from '@/lib/productTitle';
 
 export default function CartDrawer() {
@@ -77,8 +79,10 @@ export default function CartDrawer() {
     }
   };
 
-  // Bundles ship free (shipping policy); nudge single-item carts towards one.
+  // Free shipping from FREE_SHIPPING.thresholdUsd (every bundle qualifies);
+  // nudge smaller carts towards the threshold or a set.
   const hasBundle = items.some((item) => getProductKind(item.title) === 'bundle');
+  const shipping = freeShippingStatus(subtotal, subtotalCurrency, hasBundle);
 
   // Two in-stock products that aren't in the cart yet, everyday items first.
   const inCart = new Set(items.map((item) => item.title));
@@ -137,15 +141,19 @@ export default function CartDrawer() {
         {/* Free-shipping nudge */}
         {items.length > 0 && (
           <div className="border-b border-gray-100 bg-lavender px-6 py-3">
-            {hasBundle ? (
+            {shipping.free ? (
               <p className="flex items-center gap-2 text-xs font-bold text-grape">
-                <Truck className="h-4 w-4 shrink-0" /> Your order ships free with express delivery.
+                <Truck className="h-4 w-4 shrink-0" /> Your order ships free with tracked delivery.
               </p>
             ) : (
               <p className="flex items-center gap-2 text-xs text-grape">
                 <Truck className="h-4 w-4 shrink-0" />
                 <span>
-                  Add any set for <strong>free express shipping</strong>.{' '}
+                  {shipping.remaining ? (
+                    <>Add <strong>{shipping.remaining}</strong> more for free shipping, or add any set.</>
+                  ) : (
+                    <><strong>Free shipping</strong> on every set and on orders over {FREE_SHIPPING.label}.</>
+                  )}{' '}
                   <Link href="/bundles" onClick={closeCart} className="font-bold underline underline-offset-2">
                     See sets
                   </Link>

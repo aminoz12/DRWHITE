@@ -1,4 +1,4 @@
-import { BRAND_NAME, COMPANY, CONTACT, SITE_URL } from "./siteConfig";
+import { BRAND_NAME, COMPANY, CONTACT, FREE_SHIPPING, SITE_URL } from "./siteConfig";
 
 export interface PolicySection {
   heading: string;
@@ -194,7 +194,7 @@ export const POLICIES: Policy[] = [
       {
         heading: "Shipping costs",
         body: [
-          "Free express shipping is included on all bundles. Shipping costs for single items are calculated at checkout based on your destination.",
+          `Tracked shipping is free on every order of ${FREE_SHIPPING.label} or more, which includes every bundle. Below that amount, shipping is calculated at checkout based on your destination.`,
         ],
       },
       {

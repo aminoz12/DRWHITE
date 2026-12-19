@@ -19,7 +19,7 @@ import { formatMoney, getDiscountPercent } from '@/lib/money';
 import { getProductKind, type ProductKind } from '@/lib/productKind';
 import { productBenefits, productTagline } from '@/lib/productStyle';
 import { displayTitle, shortTitle } from '@/lib/productTitle';
-import { STATS } from '@/lib/siteConfig';
+import { FREE_SHIPPING, STATS } from '@/lib/siteConfig';
 import { trackViewContent } from '@/lib/track';
 
 // How the buyer counts this product. Liquids in a pump bottle read as
@@ -320,8 +320,8 @@ export default function ProductDetails({
   const trustItems = [
     { icon: Leaf, title: 'Peroxide-Free', text: 'Gentle, everyday formula' },
     kind === 'bundle'
-      ? { icon: Truck, title: 'Free Shipping', text: 'Express delivery on sets' }
-      : { icon: Truck, title: 'Tracked Delivery', text: 'Times and cost at checkout' },
+      ? { icon: Truck, title: 'Free Shipping', text: 'Included on every set' }
+      : { icon: Truck, title: 'Free Shipping', text: `On orders over ${FREE_SHIPPING.label}` },
     { icon: RotateCcw, title: '30-Day Guarantee', text: 'See return-policy terms' },
   ];
 

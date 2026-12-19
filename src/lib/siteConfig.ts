@@ -52,6 +52,19 @@ export const WELCOME_OFFER = {
 } as const;
 
 /**
+ * Free-shipping threshold in the store's base currency (USD). It MUST match
+ * the price condition on the Shopify shipping rates (Settings → Shipping:
+ * "Free Tracked Shipping" from this amount, the paid rate below it). Shopify
+ * converts it at checkout for other currencies, so outside USD carts the site
+ * only quotes the dollar figure. Every bundle is priced above it, with margin
+ * for exchange-rate moves.
+ */
+export const FREE_SHIPPING = {
+  thresholdUsd: 37,
+  label: "$37",
+} as const;
+
+/**
  * Trustpilot TrustBox widgets. They render nothing until the business unit ID
  * is set (Trustpilot → Integrations → TrustBox: every snippet contains
  * data-businessunit-id and data-template-id — copy them into the env vars).
