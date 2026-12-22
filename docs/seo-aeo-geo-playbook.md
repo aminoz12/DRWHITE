@@ -179,7 +179,15 @@ the brand's own site. The site can't do this part.
   the guides answer ("does purple toothpaste work", "is PAP whitening safe",
   "best peroxide-free whitening UK"). Note whether CLINIWHITE is mentioned or
   linked.
-- Next guides to write (one or two a month keeps the section alive): how long
-  whitening lasts; whitening strips vs trays; teeth whitening while pregnant or
-  breastfeeding (answer: wait); best routine before an event; why teeth turn
-  yellow with age.
+- Written 22 Dec 2026 (14 guides now): how long whitening lasts; strips vs
+  trays vs dentist; pregnancy and breastfeeding (answer: wait); the routine
+  before an event; why teeth turn yellow; how to use strips; baking soda,
+  charcoal and oil pulling; braces and aligners. Two more search landing pages
+  went live the same day: /purple-toothpaste and /whitening-strips.
+- Next guides to write (one or two a month keeps the section alive): whitening
+  for smokers and vapers; whitening toothpaste vs whitening strips; how to
+  keep teeth white after a dentist course; teeth whitening and enamel (is it
+  safe long-term); what the shade guide dentists use actually means.
+- After each batch: push, wait for the deploy, then
+  `MSYS_NO_PATHCONV=1 npm run indexnow -- /guides/<slug> …` and request
+  indexing of the new URLs in Search Console.

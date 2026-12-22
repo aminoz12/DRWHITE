@@ -61,7 +61,8 @@ const CONTENT: LandingContent = {
           <>
             Peroxide-free care brightens and lifts surface stains. It won’t change your natural shade the way
             dentist whitening does.{' '}
-            <Link href="/guides/pap-vs-peroxide">PAP vs peroxide, compared</Link>
+            <Link href="/guides/pap-vs-peroxide">PAP vs peroxide, compared</Link> ·{' '}
+            <Link href="/whitening-strips">Our PAP+ strips</Link>
           </>
         ),
       },

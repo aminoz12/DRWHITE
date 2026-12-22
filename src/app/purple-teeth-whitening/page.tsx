@@ -49,7 +49,12 @@ const CONTENT: LandingContent = {
       },
       {
         title: 'Five ways to use it',
-        text: 'Brush with the toothpaste, serum, foam or powder, or rinse with a mouthwash sachet on the go. Every formula is peroxide-free.',
+        text: (
+          <>
+            Brush with the toothpaste, serum, foam or powder, or rinse with a mouthwash sachet on the go. Every formula
+            is peroxide-free. <Link href="/purple-toothpaste">Start with the purple toothpaste.</Link>
+          </>
+        ),
       },
     ],
   },

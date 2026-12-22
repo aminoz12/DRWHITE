@@ -14,6 +14,8 @@ const COLUMNS = [
     links: [
       { label: 'Shop all', href: '/shop' },
       { label: 'Purple whitening', href: '/purple-teeth-whitening' },
+      { label: 'Purple toothpaste', href: '/purple-toothpaste' },
+      { label: 'Whitening strips', href: '/whitening-strips' },
       { label: 'Peroxide-free whitening', href: '/peroxide-free-teeth-whitening' },
       { label: 'Whitening kits', href: '/bundles' },
       { label: 'Results', href: '/results' },

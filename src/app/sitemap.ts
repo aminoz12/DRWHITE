@@ -14,6 +14,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/shop`, changeFrequency: "daily", priority: 0.9 },
     { url: `${SITE_URL}/purple-teeth-whitening`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/peroxide-free-teeth-whitening`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/purple-toothpaste`, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/whitening-strips`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/bundles`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/guides`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${SITE_URL}/results`, changeFrequency: "weekly", priority: 0.7 },
