@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Geist, Poppins } from 'next/font/google';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { STATS } from '@/lib/siteConfig';
 import PhotoSoftEdge from './PhotoSoftEdge';
 import StoreRating from './StoreRating';
@@ -21,8 +21,8 @@ import TrustpilotWidget from './TrustpilotWidget';
 // #d8dbe2 is sampled from the photo's backdrop so the stacked band is seamless.
 const BACKDROP = '#d8dbe2';
 
-// The hero is signed off as it is, so it keeps the fonts it was designed in
-// while the rest of the site uses Mona Sans. Only pages with a hero load them.
+// The hero keeps its own typography while the rest of the site uses Mona Sans.
+// Only pages with a hero load these fonts.
 const heroBody = Geist({ subsets: ['latin'], display: 'swap' });
 const heroDisplay = Poppins({ subsets: ['latin'], weight: '800', display: 'swap' });
 
@@ -50,7 +50,7 @@ export default function Hero() {
         <div
           className="absolute inset-0 hidden lg:block"
           style={{
-            backgroundImage: `linear-gradient(to right, ${BACKDROP} 0%, ${BACKDROP}b3 30%, transparent 60%)`,
+            backgroundImage: `linear-gradient(to right, ${BACKDROP} 0%, ${BACKDROP}eb 38%, transparent 62%)`,
           }}
         />
       </div>
@@ -58,7 +58,7 @@ export default function Hero() {
       {/* Copy */}
       <div className="relative z-10 lg:absolute lg:inset-0 lg:flex lg:items-center">
         <div className="mx-auto w-full max-w-7xl px-5 pb-12 pt-8 sm:px-6 lg:px-8 lg:py-0">
-          <div className="max-w-md lg:max-w-lg">
+          <div className="max-w-md lg:max-w-md">
             {/* Rating — the official Trustpilot TrustBox joins it once the
                 account is connected (renders nothing until then). */}
             <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -72,28 +72,33 @@ export default function Hero() {
 
             {/* Headline */}
             <h1 className={`${heroDisplay.className} text-[clamp(1.9rem,7.5vw,3.25rem)] font-extrabold leading-[1.08] tracking-tight text-[#231b50]`}>
-              {/* {' '} keeps the words apart in the page text (search engines,
-                  screen readers); the spans still break the lines visually. */}
-              <span className="block">Teeth Whitening</span>{' '}
-              <span className="block">that adapts</span>{' '}
-              <span className="block">to you</span>
+              <span className="block">Brighter-looking</span>{' '}
+              <span className="block">teeth, without</span>{' '}
+              <span className="block">the peroxide.</span>
             </h1>
 
             <p className="mt-4 max-w-sm text-base leading-relaxed text-[#2e2a45] sm:text-[17px]">
-              Peroxide-free whitening and colour-correcting oral care, designed to fit your routine.
+              Whitening and colour-correcting oral care that fits your routine — from an instant boost to a 14-day reset.
             </p>
 
-            {/* Two ways in: the whole range, or the sets. Side by side even on
-                phones, so both offers are seen before the first scroll. */}
             <div className="mt-7 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
               <Link href="/shop" className="btn-primary group min-h-[3.25rem] px-4 sm:px-8">
-                Shop all
+                Shop bestsellers
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
               <Link href="/bundles" className="btn-secondary min-h-[3.25rem] px-4 sm:px-8">
                 Bundle &amp; save
               </Link>
             </div>
+
+            <ul aria-label="Shopping benefits" className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-[#3a3654] sm:text-sm">
+              {['Peroxide-free', '30-day guarantee', 'Tracked delivery'].map((benefit) => (
+                <li key={benefit} className="flex items-center gap-1.5">
+                  <Check className="h-4 w-4 text-[#5b45e0]" strokeWidth={2.5} aria-hidden />
+                  {benefit}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

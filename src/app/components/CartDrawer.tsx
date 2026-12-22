@@ -84,6 +84,12 @@ export default function CartDrawer() {
   const hasBundle = items.some((item) => getProductKind(item.title) === 'bundle');
   const shipping = freeShippingStatus(subtotal, subtotalCurrency, hasBundle);
 
+  const shippingProgress = shipping.free
+    ? 100
+    : shipping.remaining
+      ? Math.min(100, (Number.parseFloat(subtotal || '0') / FREE_SHIPPING.thresholdUsd) * 100)
+      : null;
+
   // Two in-stock products that aren't in the cart yet, everyday items first.
   const inCart = new Set(items.map((item) => item.title));
   const suggestions = (catalogue ?? [])
@@ -159,6 +165,21 @@ export default function CartDrawer() {
                   </Link>
                 </span>
               </p>
+            )}
+            {shippingProgress !== null && (
+              <div
+                role="progressbar"
+                aria-label="Progress towards free shipping"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(shippingProgress)}
+                className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-white"
+              >
+                <div
+                  className="h-full rounded-full bg-violet transition-[width] duration-500"
+                  style={{ width: `${shippingProgress}%` }}
+                />
+              </div>
             )}
           </div>
         )}

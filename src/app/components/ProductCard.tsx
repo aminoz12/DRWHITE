@@ -5,10 +5,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight, Eye } from 'lucide-react';
 import { formatMoney, getDiscountPercent } from '@/lib/money';
-import { productCardCopy } from '@/lib/productStyle';
+import { productCardCopy, productTagline } from '@/lib/productStyle';
 import { displayTitle } from '@/lib/productTitle';
-import { STATS } from '@/lib/siteConfig';
-import StoreRating from './StoreRating';
 import QuickView from './QuickView';
 
 // Merchandising badge. Only explicit tags count — never a guessed offer and
@@ -53,15 +51,14 @@ interface ProductCardProps {
   product: ProductCardProduct;
 }
 
-// Editorial product card: a big packshot, the store rating, a benefit
-// headline with a line of copy, the price, and one clear "Shop …" button
+// Editorial product card: a big packshot, a plain-language product label, a
+// benefit headline with a line of copy, the price, and one clear "Shop …" button
 // (it carries the full product name for screen readers). Quick view (hover on
 // desktop, the eye button on touch) covers adding to the cart in place.
 //
-// No tile behind the product: the packshot's white multiplies into whatever
-// the section is (white or porcelain), so the product stands on the page. It
-// is drawn slightly larger than its frame to trim the white margin baked into
-// the photos; only that invisible margin spills past the frame.
+// A quiet card frame separates each product from the section and lifts on
+// hover. The packshot is drawn slightly larger than its frame to trim the white
+// margin baked into the photos; only that invisible margin spills past it.
 export default function ProductCard({ product }: ProductCardProps) {
   const image = product.images.edges[0]?.node;
   // Second shot, revealed on hover where there is a mouse.
@@ -83,8 +80,8 @@ export default function ProductCard({ product }: ProductCardProps) {
   // would shrink that overlay to the button mid-hover), hence transform-none.
   // Badges and quick-view buttons sit above it on z-10.
   return (
-    <div className="group relative flex h-full flex-col">
-      <div className="relative aspect-[4/3]">
+    <div className="group relative flex h-full flex-col rounded-[1.5rem] border border-gray-200 bg-white p-3 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-gray-300 hover:shadow-[0_20px_45px_-28px_rgba(18,13,46,0.45)] sm:p-4">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[1.1rem] bg-porcelain">
         {(badge || discountPercent > 0) && (
           <div className="absolute left-3 top-3 z-10 flex flex-wrap gap-1.5">
             {badge && <span className="tag bg-white px-2.5 py-1.5 text-[11px] text-grape">{badge}</span>}
@@ -138,13 +135,11 @@ export default function ProductCard({ product }: ProductCardProps) {
       </div>
 
       <div className="flex flex-1 flex-col px-1 pt-4 sm:px-1.5 sm:pt-5">
-        <StoreRating size="xs">
-          <span className="whitespace-nowrap text-[11px] leading-none text-gray-500 sm:text-sm">
-            <strong className="font-semibold text-grape">{STATS.ratingLabel}</strong> · Store rating
-          </span>
-        </StoreRating>
+        <p className="type-eyebrow text-[10px] leading-snug text-violet sm:text-[11px]">
+          {productTagline(product.title)}
+        </p>
 
-        <h3 className="mt-3 text-balance text-lg font-semibold leading-[1.15] tracking-[-0.02em] text-grape sm:text-[1.5rem]">
+        <h3 className="mt-2.5 text-balance text-lg font-semibold leading-[1.15] tracking-[-0.02em] text-grape sm:text-[1.5rem]">
           {copy.headline}
         </h3>
         <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-gray-600 sm:text-base">{copy.description}</p>

@@ -517,7 +517,7 @@ export default function ProductDetails({
                   ) : isSubscribing ? (
                     `Subscribe — ${selectedTotal}`
                   ) : (
-                    'Add to cart'
+                    `Add to cart — ${selectedTotal}`
                   )}
                 </button>
                 {addError && (
