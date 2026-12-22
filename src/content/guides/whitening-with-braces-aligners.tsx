@@ -28,21 +28,20 @@ const guide: Guide = {
       body: (
         <>
           <p>
-            A bracket is bonded to the middle of each tooth for the whole treatment. Whitening gel does reach the enamel
-            under it, but whitens it less than the exposed surface around it. A 2019 study of bleaching during fixed
-            treatment warned that this can leave a two-colour tooth once the brackets come off, and that patients
-            should be told so in advance.<Ref n={1} />
+            A bracket covers the middle of each tooth for the whole treatment. Whitening gel does reach the enamel
+            under it, but whitens it less than the surface around it, and a 2019 study of bleaching during fixed
+            treatment warned that this can leave a two-colour tooth once the brackets come off.<Ref n={1} />
           </p>
           <p>
             So: braces first, whitening after. Plenty of people ask partway through,<Ref n={1} /> and the American
-            Association of Orthodontists gives everyone the same answer: ask your orthodontist or dentist before you
-            start, because they can tell you whether it is a good time for your teeth and gums.<Ref n={2} />
+            Association of Orthodontists’ answer is to ask your orthodontist or dentist first, because they can tell
+            you whether it is a good time for your teeth and gums.<Ref n={2} />
           </p>
           <p>
-            UK readers have a legal limit on top: shop-bought and online products may contain at most 0.1% hydrogen
-            peroxide, and anything stronger, up to 6%, comes only through a dentist, who carries out or supervises the
-            first application.<Ref n={3} /> In the US, whitening is regulated as a cosmetic by the FDA, so strengths
-            vary more. See <Link href="/guides/teeth-whitening-rules-uk">teeth whitening rules in the UK</Link>.
+            UK readers have a legal limit on top: shop-bought products may contain at most 0.1% hydrogen peroxide, and
+            anything up to 6% comes only through a dentist, who carries out or supervises the first
+            application.<Ref n={3} /> The US regulates whitening as a cosmetic, so strengths vary more. See{' '}
+            <Link href="/guides/teeth-whitening-rules-uk">teeth whitening rules in the UK</Link>.
           </p>
         </>
       ),
@@ -53,8 +52,8 @@ const guide: Guide = {
       body: (
         <>
           <p>
-            Braces make teeth harder to clean, and clean teeth come out of treatment brighter and unmarked. Put your
-            effort here:
+            Clean teeth come out of braces brighter and unmarked, so keep your check-ups and hygienist visits and put
+            your effort here:
           </p>
           <ul>
             <li>
@@ -71,12 +70,8 @@ const guide: Guide = {
               <Link href="/guides/coffee-tea-wine-stains">coffee, tea and wine stains</Link>.
             </li>
             <li>
-              <strong>Keep your check-ups and hygienist visits</strong>: a professional clean lifts the staining a brush
-              misses.
-            </li>
-            <li>
               <strong>Whitening toothpaste is fine</strong> but modest: it polishes away surface stains rather than
-              changing the tooth’s colour, so it can’t cause a two-tone problem.
+              changing the tooth’s colour.
             </li>
           </ul>
         </>
@@ -89,21 +84,20 @@ const guide: Guide = {
         <>
           <p>
             Chalky white patches revealed when brackets come off are decalcification: enamel that lost minerals where
-            plaque acids and sugary or acidic drinks sat against it for too long.<Ref n={4} /> They often look more
-            obvious once the braces are gone,<Ref n={2} /> and because they are a weakness in the enamel rather than a
-            stain on it, no whitening product removes them.
+            plaque acids and sugary or acidic drinks sat against it too long.<Ref n={4} /> They often look more obvious
+            once the braces are gone,<Ref n={2} /> and because they are a weakness in the enamel, not a stain on it,
+            no whitening product removes them.
           </p>
           <p>
-            Will whitening make them blend in or stand out? Nobody knows: a 2020 systematic review found one clinical
-            trial and eight laboratory studies, all of very low certainty, and could neither support nor refute
-            bleaching for them.<Ref n={5} /> Have the spots assessed first; whitening is not a fix.
+            Will whitening make them blend in or stand out? Nobody knows: a 2020 review found one clinical trial and
+            eight laboratory studies, of very low certainty, and could neither support nor refute bleaching for
+            them.<Ref n={5} />
           </p>
           <p>
             What does help: early spots can fade as the enamel re-hardens and cleaning improves, and your dental team
             can suggest fluoride or remineralising products.<Ref n={4} /> For deeper spots, resin infiltration seals
-            the porous enamel with a thin resin and holds its colour well; microabrasion polishes away a fine layer of
-            enamel and improves shallow spots, but tends to relapse within months.<Ref n={6} /> Both are chairside
-            treatments, not home ones.
+            the porous enamel and holds its colour well, while microabrasion polishes away a fine layer of enamel and
+            tends to relapse within months.<Ref n={6} /> Both are chairside treatments.
           </p>
         </>
       ),
@@ -114,18 +108,16 @@ const guide: Guide = {
       body: (
         <>
           <p>
-            Aligners come out for eating, drinking and brushing, so there is no bracket in the way and whitening during
-            treatment is often possible. The catch is attachments, the small tooth-coloured composite bumps bonded to
-            some teeth to give the aligner grip. In a laboratory study, gel still lightened enamel with attachments
-            bonded to it, though the measured change was somewhat smaller than on bare enamel.<Ref n={7} /> That study
-            used a 35% in-surgery gel, far stronger than any home kit, and attachments come off at the end of
-            treatment, so any difference would show then.
+            Aligners come out for eating, drinking and brushing, so whitening during treatment is often possible. The
+            catch is attachments, the small tooth-coloured composite bumps bonded to some teeth to give the aligner
+            grip. In a laboratory study using a 35% in-surgery gel, far stronger than any home kit, enamel with
+            attachments still lightened, though somewhat less than bare enamel.<Ref n={7} /> Attachments come off at
+            the end of treatment, so any difference would show then.
           </p>
           <p>
             Two rules. Ask your orthodontist before you start anything,<Ref n={2} /> and don’t fill your aligners with
-            gel unless they say so: they are made to move teeth to a plan, and only your orthodontist knows whether your
-            current set, attachments and gums suit it. If they agree, strips or a separate tray between wears, with
-            their guidance, keep the aligner clean and back in on time. See{' '}
+            gel unless they say so: only they know whether your current set, attachments and gums suit it. If they
+            agree, strips or a separate tray between wears keep the aligner clean and back in on time. See{' '}
             <Link href="/guides/pap-vs-peroxide">PAP vs peroxide</Link> for how at-home strips differ.
           </p>
         </>
@@ -139,19 +131,18 @@ const guide: Guide = {
           <p>
             There is no official waiting period. When the brackets come off, the team polishes away the remaining
             adhesive, and some tooth and gum tenderness is common while your mouth adjusts; it usually settles on its
-            own.<Ref n={2} /> Whitening a tender tooth with specks of adhesive still on it fails on both counts: gel
-            can’t lighten enamel under resin, and peroxide can make sensitivity worse (see{' '}
+            own.<Ref n={2} /> Don’t whiten before both are sorted: gel can’t lighten enamel under leftover resin, and
+            peroxide can make sensitivity worse (see{' '}
             <Link href="/guides/whitening-sensitive-teeth">whitening sensitive teeth</Link>).
           </p>
           <p>
-            So let the tenderness pass, ask at your first retainer check whether all the adhesive is gone and whether
-            any white spots need attention, and get your orthodontist’s go-ahead. For most people that is a matter of
-            weeks rather than months, but their answer beats any rule of thumb.
+            Let the tenderness pass, get any white spots checked at your first retainer visit, and ask for your
+            orthodontist’s go-ahead: usually weeks rather than months, but their answer beats any rule of thumb.
           </p>
           <p>
             Keep wearing your retainer as instructed throughout; it is one of the most important ways to limit unwanted
-            movement.<Ref n={2} /> If you want tray whitening, ask for a separate tray rather than putting gel in a
-            retainer, and never skip retainer hours to fit whitening in.
+            movement.<Ref n={2} /> Don’t put gel in a retainer unless your orthodontist says so, and never skip
+            retainer hours to whiten.
           </p>
         </>
       ),
@@ -164,14 +155,14 @@ const guide: Guide = {
           <p>
             Purple colour correctors (toothpaste, serum, foam, powder or mouthwash) work on the surface: violet pigment
             cancels yellow tones for an instant, small lift that wears off as you eat and drink. The CLINIWHITE V34
-            range is made without hydrogen or carbamide peroxide, so nothing in it bleaches a tooth unevenly, and
-            nothing in it fixes a white spot either. The evidence is thin and short-term; see{' '}
+            range is made without hydrogen or carbamide peroxide, so nothing in it bleaches a tooth unevenly, or fixes
+            a white spot. The evidence is thin and short-term; see{' '}
             <Link href="/guides/does-purple-toothpaste-work">does purple toothpaste work?</Link>
           </p>
           <p>
             Whether the pigment marks clear aligners, attachments or the coloured elastics on brackets has not been
-            studied, so we won’t claim either way. Rinse well, put aligners or retainers back in only once your teeth
-            are clean, and check with your orthodontist first.
+            studied, so we won’t claim either way: rinse well, put aligners back in only once your teeth are clean, and
+            check with your orthodontist first.
           </p>
         </>
       ),
@@ -181,22 +172,22 @@ const guide: Guide = {
     {
       question: 'Can I use whitening strips with braces?',
       answer:
-        'Not with fixed braces: a strip cannot sit flat over brackets and wires, and the enamel under each bracket whitens less than the rest of the tooth, so you risk a two-tone result. With clear aligners, strips used between wears are often possible, but ask your orthodontist first.',
+        'Not with fixed braces: a strip cannot sit flat over brackets and wires, and the enamel under each bracket whitens less than the rest, so you risk a two-tone result. With clear aligners, strips between wears are often possible, but ask your orthodontist first.',
     },
     {
       question: 'Will the white spots left by my braces go away?',
       answer:
-        'Some early spots fade as the enamel re-hardens and cleaning improves. Deeper ones usually need treatment from your orthodontist or dentist, such as fluoride or remineralising products, resin infiltration or microabrasion. Whitening does not remove them, and the evidence on whether it helps them blend in is very weak.',
+        'Early spots can fade as the enamel re-hardens and cleaning improves. Deeper ones usually need treatment from your orthodontist or dentist, such as fluoride or remineralising products, resin infiltration or microabrasion. Whitening does not remove them, and whether it helps them blend in is unproven.',
     },
     {
       question: 'Can I put whitening gel in my clear aligners or retainer?',
       answer:
-        'Only if your orthodontist tells you to. Aligners and retainers are made to move or hold teeth, not to carry gel, and your orthodontist knows whether your attachments, gums and stage of treatment suit it. If they agree, they may prefer a separate tray or strips between wears.',
+        'Only if your orthodontist tells you to. Aligners and retainers are made to move or hold teeth, not to carry gel, and your orthodontist knows whether your attachments, gums and stage of treatment suit it. They may prefer a separate tray or strips between wears.',
     },
     {
       question: 'How soon after braces come off can I whiten my teeth?',
       answer:
-        'There is no official waiting period. Let the tenderness settle, make sure every trace of adhesive has been polished off, and ask your orthodontist to confirm you are ready, which is usually a matter of weeks. Keep wearing your retainer as instructed the whole time.',
+        'There is no official waiting period. Let the tenderness settle, make sure every trace of adhesive has been polished off, and ask your orthodontist to confirm you are ready, usually a matter of weeks. Keep wearing your retainer as instructed throughout.',
     },
   ],
   sources: [
